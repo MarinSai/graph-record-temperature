@@ -189,10 +189,6 @@
     raf = lecture ? requestAnimationFrame(image) : 0;
   }
   function jouer() { if (!lecture) { lecture = true; dernier = 0; if (!raf) raf = requestAnimationFrame(image); } }
-  function bouton() {
-    if (lecture) lecture = false;
-    else { if (t >= FIN) t = 0; lance = true; jouer(); }
-  }
 
   // étiquette qui suit la pointe de 2026
   $: Q = E.p26 > 0 && cw ? pointe(SERIE(DERNIERE), E.p26 * FIN_2026) : null;
@@ -234,15 +230,6 @@
   <div class="repere">
     <p class="quand"><span class="jour">{libellePeriode(E)}</span>
       <span class="net" class:zero={n === 0}>{T.compteur(n)}</span></p>
-    <button class="rejouer" type="button" on:click={bouton}>
-      {#if lecture}
-        <svg width="11" height="11" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.6" height="12" fill="currentColor" /><rect x="8.4" y="1" width="3.6" height="12" fill="currentColor" /></svg>{T.pause}
-      {:else if fini}
-        <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.75" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12.9 1.2v3.6H9.3" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>{T.rejouer}
-      {:else}
-        <svg width="11" height="11" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1 L13 7 L3 13 Z" fill="currentColor" /></svg>{T.lire}
-      {/if}
-    </button>
   </div>
 
   <div class="graphe" bind:clientWidth={cw} bind:this={scene} style="height:{H}px">
@@ -304,10 +291,6 @@
   .jour{font-family:var(--titre);font-weight:700;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums;min-width:2.6em}
   .net{font-size:14.5px;font-weight:600;color:var(--rouge);font-variant-numeric:tabular-nums}
   .net.zero{color:var(--gris);font-weight:500}
-  .rejouer{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 2px;border:0;background:none;font:inherit;font-size:13px;
-           color:var(--gris);cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .rejouer:hover{color:var(--encre)}
-  .rejouer svg{display:block}
 
   .graphe{position:relative;line-height:0}
   .couche{position:absolute;inset:0;display:block}
