@@ -4,7 +4,7 @@ const L = import.meta.env.VITE_LANGUE || 'fr';
 const TEXTES = {
   fr: {
     titre: 'Le monde a connu onze jours d’affilée à plus de 2 °C au-dessus des niveaux préindustriels',
-    chapo: 'Écart de la température moyenne mondiale de chaque jour par rapport à la période préindustrielle (1850-1900), une ligne par année. Le 28 novembre 2026, il a atteint +2,30 °C, un record.',
+    chapo: 'Écart de la température moyenne mondiale de chaque jour par rapport à la période préindustrielle (1850-1900).',
     periodes: ['1940-1959', '1960-1979', '1980-1999', '2000-2019', '2020-2025', '2026'],
     compteur: (n) => `${n} jour${n > 1 ? 's' : ''} au-dessus de +2 °C depuis 1940`,
     lire: 'Lire', pause: 'Pause', rejouer: 'Rejouer',
