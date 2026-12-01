@@ -17,6 +17,7 @@
   const FIN_2026 = SERIE(DERNIERE).reduce((m, v, i) => (v != null ? i : m), 0); // dernier jour disponible
   const I_RECORD = D.jours.indexOf('11-28');
   const V_RECORD = SERIE(DERNIERE)[I_RECORD];
+  const I_S0 = D.jours.indexOf('11-19'), I_S1 = D.jours.indexOf('11-29'); // série au-dessus de +2 °C
   const I_ANCIEN = D.jours.indexOf('11-17');
   const V_ANCIEN = SERIE(2023)[I_ANCIEN];
   const DEBUT_MOIS = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335];
@@ -76,7 +77,7 @@
   /* ------------------------------------------------------------------
      Géométrie
      ------------------------------------------------------------------ */
-  const Y0 = -0.5, Y1 = 2.5;
+  const Y0 = -0.5, Y1 = 2.8;
   let cw = 0;
   $: etroit = cw > 0 && cw < 600;
   $: H = cw > 0 ? Math.round(etroit ? cw * 1.05 : Math.min(cw * 0.58, 560)) : 0;
@@ -212,6 +213,11 @@
   });
 
   const fmt = (v, d) => T.degres(v, d);
+  // accolade horizontale, pointe vers le haut au milieu
+  function accolade(x1, x2, y) {
+    const m = (x1 + x2) / 2, r = Math.min(5, (x2 - x1) / 4);
+    return `M${x1},${y + 6} Q${x1},${y} ${x1 + r},${y} L${m - r},${y} Q${m},${y} ${m},${y - 5} Q${m},${y} ${m + r},${y} L${x2 - r},${y} Q${x2},${y} ${x2},${y + 6}`;
+  }
 </script>
 
 <main class="bloc">
@@ -259,6 +265,8 @@
           </g>
         {/if}
         <g opacity={E.note}>
+          <path d={accolade(X(I_S0), X(I_S1), Y(V_RECORD) - 24)} class="accolade" />
+          <text x={Math.min((X(I_S0) + X(I_S1)) / 2, cw - M.d)} y={Y(V_RECORD) - 33} text-anchor={(X(I_S0) + X(I_S1)) / 2 + 110 > cw - M.d ? 'end' : 'middle'} class="note-serie">{T.serie}</text>
           <circle cx={X(I_ANCIEN)} cy={Y(V_ANCIEN)} r="3.2" class="ancien" />
           <line x1={X(I_ANCIEN)} x2={X(I_ANCIEN)} y1={Y(V_ANCIEN) + 4} y2={Y(V_ANCIEN) + (etroit ? 62 : 96)} class="filet" />
           <text x={X(I_ANCIEN) + 4} y={Y(V_ANCIEN) + (etroit ? 76 : 110)} text-anchor="end" class="note-texte">{T.ancienCourt}</text>
@@ -300,6 +308,8 @@
   .pointilles.allume{stroke:var(--rouge);stroke-width:1.6}
   .suivi-date{font-family:var(--texte);font-size:12px;fill:#4a4a4f;paint-order:stroke;stroke:#fff;stroke-width:4;stroke-linejoin:round}
   .suivi-valeur{font-family:var(--texte);font-size:14px;font-weight:600;fill:var(--rouge);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#fff;stroke-width:4;stroke-linejoin:round}
+  .accolade{fill:none;stroke:var(--encre);stroke-width:1.1;stroke-linejoin:round}
+  .note-serie{font-family:var(--texte);font-size:13px;font-weight:600;fill:var(--encre);paint-order:stroke;stroke:#fff;stroke-width:4;stroke-linejoin:round}
   .axe.fort{fill:var(--encre);font-weight:600}
   .filet{stroke:#4a4a4f;stroke-width:.9}
   .note-texte.gras{font-weight:600}
