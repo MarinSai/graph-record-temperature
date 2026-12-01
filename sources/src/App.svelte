@@ -65,13 +65,6 @@
     o.note = sortie(borne((t - T_B) / 1.0));
     return o;
   }
-  // jours au-dessus du seuil déjà montrés
-  function compte(o) {
-    let n = 0;
-    for (const a of PASSE) if (montee(a, o.t) >= 0.5) n += AUDESSUS[a].length;
-    n += AUDESSUS[DERNIERE].filter((i) => i <= o.p26 * FIN_2026).length;
-    return n;
-  }
   const libellePeriode = (o) => (o.p26 > 0 || o.t >= T_A ? String(DERNIERE) : o.per >= 0 ? T.periodes[o.per] : T.periodes[0]);
 
   /* ------------------------------------------------------------------
@@ -176,7 +169,6 @@
      ------------------------------------------------------------------ */
   let t = 0, lecture = false, lance = false, raf = 0, dernier = 0, scene;
   $: E = etat(t);
-  $: n = compte(E);
   $: fini = t >= FIN;
   $: if (canevas && fond && cw && H) { const g = cw + 'x' + H; if (g !== geo) { geo = g; preparer(); } }
   $: if (canevas && cw && H) dessiner(E, geo);
@@ -234,8 +226,7 @@
   </ul>
 
   <div class="repere">
-    <p class="quand"><span class="jour">{libellePeriode(E)}</span>
-      <span class="net" class:zero={n === 0}>{T.compteur(n)}</span></p>
+    <p class="quand"><span class="jour">{libellePeriode(E)}</span></p>
   </div>
 
   <div class="graphe" bind:clientWidth={cw} bind:this={scene} style="height:{H}px">
@@ -270,7 +261,7 @@
           <circle cx={X(I_ANCIEN)} cy={Y(V_ANCIEN)} r="3.2" class="ancien" />
           <line x1={X(I_ANCIEN)} x2={X(I_ANCIEN)} y1={Y(V_ANCIEN) + 4} y2={Y(V_ANCIEN) + (etroit ? 62 : 96)} class="filet" />
           <text x={X(I_ANCIEN) + 4} y={Y(V_ANCIEN) + (etroit ? 76 : 110)} text-anchor="end" class="note-texte">{T.ancienCourt}</text>
-          <text x={X(I_ANCIEN) + 4} y={Y(V_ANCIEN) + (etroit ? 91 : 125)} text-anchor="end" class="note-texte gras">{etroit ? '' : T.ancienDate + ' : '}{fmt(V_ANCIEN)}</text>
+          <text x={X(I_ANCIEN) + 4} y={Y(V_ANCIEN) + (etroit ? 91 : 125)} text-anchor="end" class="note-texte gras">{etroit ? '' : T.ancienDate + T.dp}{fmt(V_ANCIEN)}</text>
           <circle cx={X(I_RECORD)} cy={Y(V_RECORD)} r={9 + 3 * E.note} class="halo" />
           <circle cx={X(I_RECORD)} cy={Y(V_RECORD)} r="4.5" class="record" />
           <text x={X(I_RECORD) - 14} y={Y(V_RECORD) - 2} text-anchor="end" class="note-titre">{T.record}</text>
@@ -297,8 +288,6 @@
   .repere{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:-4px;min-height:28px}
   .quand{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
   .jour{font-family:var(--titre);font-weight:700;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums;min-width:2.6em}
-  .net{font-size:14.5px;font-weight:600;color:var(--rouge);font-variant-numeric:tabular-nums}
-  .net.zero{color:var(--gris);font-weight:500}
 
   .graphe{position:relative;line-height:0}
   .couche{position:absolute;inset:0;display:block}
@@ -317,7 +306,6 @@
   .pointilles{stroke:#141414;stroke-width:1.2;stroke-dasharray:1.5 3.5;stroke-linecap:round}
   .pointilles.gris{stroke:#8a8a8e}
   .libelle-ligne{font-family:var(--texte);font-size:12px;font-weight:500;fill:#5a5a5e;paint-order:stroke;stroke:#fff;stroke-width:4;stroke-linejoin:round}
-  .libelle-ligne.fort{font-weight:600;fill:var(--encre)}
   .halo{fill:rgba(221,32,60,.16)}
   .record{fill:var(--rouge);stroke:#fff;stroke-width:1.5}
   .ancien{fill:#4a4a4f;stroke:#fff;stroke-width:1.2}
@@ -325,7 +313,6 @@
   .note-chiffre{font-family:var(--texte);font-weight:600;font-size:14px;fill:var(--rouge);paint-order:stroke;stroke:#fff;stroke-width:4;stroke-linejoin:round}
   .note-texte{font-family:var(--texte);font-size:12px;fill:#4a4a4f;paint-order:stroke;stroke:#fff;stroke-width:4;stroke-linejoin:round}
 
-  button:focus-visible{outline:2px solid #1f4aa8;outline-offset:3px}
   .source{font-size:12px;line-height:1.45;color:var(--gris);border-top:1px solid var(--filet);padding-top:10px}
 
   @media (max-width:600px){
@@ -334,6 +321,5 @@
     .cle{gap:5px 14px;font-size:12px}
     .quand{flex-direction:column;gap:1px;min-height:45px}
     .jour{font-size:20px}
-    .net{font-size:13.5px}
-  }
+    }
 </style>

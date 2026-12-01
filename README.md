@@ -2,7 +2,7 @@
 
 Graphique animé du Grand Continent : écart entre la température moyenne mondiale de chaque jour et la moyenne du même jour en 1850-1900, une ligne par année, de 1940 au 29 novembre 2026.
 
-- `index.html` : version française, autonome (polices intégrées), à intégrer en bloc iFrame.
+- `index.html` (FR), `es.html` (ES), `it.html` (IT) : versions, autonome (polices intégrées), à intégrer en bloc iFrame.
 - `sources/` : code Svelte 4 + Vite, textes dans `src/textes.js`, données dans `src/data.json`.
 
 ## Données
@@ -17,7 +17,7 @@ Colonne utilisée : `anom_1850_1900`. La valeur du 29 novembre 2026 est provisoi
 ```
 cd sources
 npm install
-VITE_LANGUE=fr npx vite build   # → dist-fr/index.html
+./build.sh   # → dist-fr, dist-es, dist-it (index.html → index.html, es.html, it.html)
 ```
 
 `?t=12` fige l'animation à un instant (en secondes) ; `?t=99` affiche l'état final.
